@@ -410,9 +410,10 @@ body.touch .hud-top-right{max-width:52vw}
 
 /* ══════════════════════════ ACCOUNT SCREENS ══════════════════════════ */
 #auth{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;
-  overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(9,20,30,.84),rgba(3,7,11,.96));backdrop-filter:blur(9px)}
+  overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(9,20,30,.55),rgba(3,7,11,.75)),url('public/video/poster.jpg') center/cover no-repeat;backdrop-filter:blur(9px)}
 #auth.on{display:flex}
-#auth .authbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#auth .authbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .9s ease}
+#auth .authbg.ready{opacity:1}
 #auth .authshade{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(to bottom,rgba(4,17,28,.45) 0%,rgba(4,17,28,.2) 40%,rgba(4,17,28,.55) 100%),radial-gradient(120% 80% at 50% 50%,rgba(4,17,28,.2),transparent 70%)}
 .authcard{position:relative;z-index:2;width:min(400px,94vw);background:linear-gradient(180deg,rgba(23,33,44,.97),rgba(11,17,23,.99));
@@ -550,7 +551,7 @@ body.touch .hud-top-right{max-width:52vw}
 <!-- ACCOUNT (login / create) -->
 <div id="auth">
   <video class="authbg" src="public/video/ocean.mp4" poster="public/video/poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
-  <script>(function(){var v=document.querySelector('#auth .authbg');if(!v)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return;}var tryPlay=function(){v.play().catch(function(){});};if(v.readyState>=2)tryPlay();else v.addEventListener('loadeddata',tryPlay,{once:true});})();</script>
+  <script>(function(){var v=document.querySelector('#auth .authbg');if(!v)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return;}var go=function(){v.play().catch(function(){});v.classList.add('ready');};var onLoaded=function(){if(v.readyState>=2){v.currentTime=2;v.addEventListener('seeked',go,{once:true});}else{v.addEventListener('loadeddata',onLoaded,{once:true});}};onLoaded();})();</script>
   <div class="authshade"></div>
   <div class="authcard">
     <div class="authlogo">DEADLINE:<b>ZERO</b></div>

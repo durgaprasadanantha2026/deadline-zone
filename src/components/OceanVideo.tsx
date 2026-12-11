@@ -31,7 +31,7 @@ export function OceanVideo({ onProgress }: { onProgress?: (p: number) => void })
     let raf = 0;
     const start = () => {
       dipping = false;
-      v.currentTime = 0;
+      v.currentTime = Math.min(2, Math.max(0, (v.duration || 0) - 0.5));
       v.play().catch(() => {});
       requestAnimationFrame(() => setDark(false));
     };
