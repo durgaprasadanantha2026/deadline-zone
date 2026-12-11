@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    /* side gutters that also clear a phone's notch */
+    --side-l: max(16px, env(safe-area-inset-left, 0px), 3.2vw);
+    --side-r: max(16px, env(safe-area-inset-right, 0px), 3.2vw);
+  }
+  body {
+    @apply m-0 overflow-x-hidden bg-deep font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-[3px] outline-foam;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-ink/[.18] bg-[rgba(8,28,44,.32)] backdrop-blur-[14px];
+  }
+}
